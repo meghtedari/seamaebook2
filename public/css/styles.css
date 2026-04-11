@@ -36,6 +36,15 @@ body {
 
 h1,h2,h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.2; }
 
+/* Book/site title — all caps, Times New Roman */
+.hero__title,
+.book-cover__title h2,
+.book-cover__eyebrow,
+.nav__logo,
+.footer__brand {
+  font-family: 'Times New Roman', Times, serif;
+}
+
 img, svg { display: block; max-width: 100%; }
 
 a { color: var(--purple-700); text-decoration: none; }
