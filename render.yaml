@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: mama-doc-guide
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      # Add the rest in Render's dashboard (Environment tab):
+      # MAIL_HOST, MAIL_PORT, MAIL_USER, MAIL_PASS, MAIL_FROM,
+      # PDF_URL, ADMIN_TOKEN
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
