@@ -342,7 +342,7 @@ a:hover { text-decoration: underline; }
   border-radius: var(--radius-lg);
   padding: 28px 24px;
 }
-.testimonial-card__quote  { color: var(--purple-100); font-size: 1rem; line-height: 1.7; margin-bottom: 16px; }
+.testimonial-card__quote  { color: var(--white); font-size: 1rem; line-height: 1.7; margin-bottom: 16px; }
 .testimonial-card__author { color: var(--lav-300); font-size: .85rem; font-weight: 600; }
 
 /* ── Register ─────────────────────────────────────────────── */
