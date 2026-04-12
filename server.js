@@ -59,20 +59,23 @@ app.post('/api/register', async (req, res) => {
   rows.push(record);
   writeDB(rows);
 
-  // Send confirmation email (best-effort)
-  if (process.env.MAIL_USER && process.env.MAIL_PASS) {
+  // Send emails (best-effort) — only runs when MAIL_PASS is set in environment
+  if (process.env.MAIL_PASS) {
     try {
       const transporter = nodemailer.createTransport({
-        host:   process.env.MAIL_HOST || 'smtp.gmail.com',
-        port:   parseInt(process.env.MAIL_PORT || '587'),
-        secure: false,
-        auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_PASS },
+        host:   process.env.MAIL_HOST || 'mail.mamadoc.net',
+        port:   parseInt(process.env.MAIL_PORT || '465'),
+        secure: true,   // SSL on port 465
+        auth: {
+          user: 'mamadoc@mamadoc.net',
+          pass: process.env.MAIL_PASS,
+        },
       });
 
       const pdfUrl = process.env.PDF_URL || '#';
 
       await transporter.sendMail({
-        from:    process.env.MAIL_FROM || process.env.MAIL_USER,
+        from:    '"Dr. Seamae Erfani" <mamadoc@mamadoc.net>',
         to:      cleanEmail,
         subject: '🌟 Your Free PDF: Tips to Prevent Teenage Depression',
         html: `
@@ -105,7 +108,7 @@ app.post('/api/register', async (req, res) => {
       });
       // Notify Dr. Erfani of the new registration
       await transporter.sendMail({
-        from:    process.env.MAIL_FROM || process.env.MAIL_USER,
+        from:    '"Dr. Seamae Erfani" <mamadoc@mamadoc.net>',
         to:      'mamadoc@mamadoc.net',
         subject: `📬 New Registration: ${cleanName}`,
         html: `
