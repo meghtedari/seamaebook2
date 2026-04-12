@@ -127,11 +127,28 @@ a:hover { text-decoration: underline; }
   max-width: 1120px;
   margin-inline: auto;
 }
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid rgba(255,255,255,.5);
+  flex-shrink: 0;
+}
+
 .nav__logo {
   color: var(--white);
-  font-family: 'Playfair Display', serif;
-  font-size: 1.1rem;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 /* ── Hero ─────────────────────────────────────────────────── */
