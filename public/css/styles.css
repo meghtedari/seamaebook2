@@ -223,8 +223,8 @@ a:hover { text-decoration: underline; }
 /* ── Book Cover ───────────────────────────────────────────── */
 .book-cover {
   position: relative;
-  width: 220px;
-  height: 320px;
+  width: 280px;
+  height: 405px;
   filter: drop-shadow(var(--shadow-lg));
   flex-shrink: 0;
   transform: perspective(800px) rotateY(-8deg);
@@ -246,8 +246,8 @@ a:hover { text-decoration: underline; }
 
 .book-cover__front {
   position: relative;
-  width: 220px;
-  height: 320px;
+  width: 280px;
+  height: 405px;
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   overflow: hidden;
   box-shadow: 6px 6px 24px rgba(0,0,0,.30);
@@ -545,8 +545,8 @@ a:hover { text-decoration: underline; }
 @media (max-width: 600px) {
   .section { padding-block: 52px; }
   .footer__inner { flex-direction: column; align-items: center; text-align: center; }
-  .book-cover { width: 170px; height: 245px; }
-  .book-cover__front { width: 170px; height: 245px; }
+  .book-cover { width: 200px; height: 290px; }
+  .book-cover__front { width: 200px; height: 290px; }
   .book-cover__spine { height: calc(100% - 8px); }
   .register-form { padding: 24px 20px; }
 }
