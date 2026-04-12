@@ -103,6 +103,42 @@ app.post('/api/register', async (req, res) => {
           </div>
         `,
       });
+      // Notify Dr. Erfani of the new registration
+      await transporter.sendMail({
+        from:    process.env.MAIL_FROM || process.env.MAIL_USER,
+        to:      'mamadoc@mamadoc.net',
+        subject: `📬 New Registration: ${cleanName}`,
+        html: `
+          <div style="font-family:Arial,sans-serif;max-width:500px;margin:auto;color:#333">
+            <div style="background:linear-gradient(135deg,#4f3a8e,#7759b8);padding:24px;text-align:center;border-radius:12px 12px 0 0">
+              <h2 style="color:#fff;margin:0;font-size:20px">New Website Registration</h2>
+              <p style="color:#e2d9f3;margin:6px 0 0;font-size:13px">Mama-doc's Guide</p>
+            </div>
+            <div style="padding:28px;background:#fff;border:1px solid #e2d9f3;border-top:none;border-radius:0 0 12px 12px">
+              <table style="width:100%;border-collapse:collapse">
+                <tr>
+                  <td style="padding:10px 0;color:#6e6494;font-size:13px;width:40%">Name</td>
+                  <td style="padding:10px 0;font-weight:600;font-size:15px">${cleanName}</td>
+                </tr>
+                <tr style="border-top:1px solid #f0ebff">
+                  <td style="padding:10px 0;color:#6e6494;font-size:13px">Email</td>
+                  <td style="padding:10px 0;font-weight:600;font-size:15px">
+                    <a href="mailto:${cleanEmail}" style="color:#634aaa">${cleanEmail}</a>
+                  </td>
+                </tr>
+                <tr style="border-top:1px solid #f0ebff">
+                  <td style="padding:10px 0;color:#6e6494;font-size:13px">Date</td>
+                  <td style="padding:10px 0;font-size:14px">${new Date().toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' })}</td>
+                </tr>
+                <tr style="border-top:1px solid #f0ebff">
+                  <td style="padding:10px 0;color:#6e6494;font-size:13px">Total subscribers</td>
+                  <td style="padding:10px 0;font-size:14px">${rows.length}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        `,
+      });
     } catch (mailErr) {
       console.error('Mail error (non-fatal):', mailErr.message);
     }
